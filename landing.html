@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NODEBOX // 02 — Minimalist Box-Node &amp; MCP Architecture Studio</title>
+  <title>NODEBOX // 02 — Dynamic Box-Node &amp; MCP Architecture Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -28,13 +28,17 @@
       </div>
 
       <nav class="cell nav-cell" aria-label="Landing Navigation">
-        <a href="#features" class="nav-link">01 FEATURES</a>
+        <a href="#features" class="nav-link">01 CAPABILITIES</a>
         <a href="#templates" class="nav-link">02 TEMPLATES</a>
         <a href="#mcp" class="nav-link">03 MCP BRIDGE</a>
         <a href="./index.html" class="nav-link accent-link">04 STUDIO ↗</a>
       </nav>
 
       <div class="cell meta-cell">
+        <span class="mono-label status-badge" id="bridgeBadge">
+          <span class="status-dot"></span>
+          <span id="bridgeText">LOCAL READY</span>
+        </span>
         <button class="theme-btn" id="themeToggle" type="button">
           <span class="theme-dot"></span>
           <span id="themeLabel">DARK</span>
@@ -43,205 +47,154 @@
       </div>
     </header>
 
-    <!-- HERO -->
+    <!-- DYNAMIC HERO -->
     <section class="grid-row hero-grid">
       <div class="cell hero-main">
         <div class="eyebrow mono-label muted">
           <span>LOCAL-FIRST ARCHITECTURE STUDIO</span>
-          <span>ZERO DEPENDENCIES</span>
+          <span>ZERO DEPENDENCIES · MCP NATIVE</span>
         </div>
         <h1 class="hero-title">
           SYSTEM DESIGN<br />
-          IN <span class="outline-text">MODULAR</span><br />
-          FORM<span class="accent-dot">.</span>
+          IN <span class="outline-text">DYNAMIC</span><br />
+          MOTION<span class="accent-dot">.</span>
         </h1>
         <p class="hero-desc">
-          A Neo-Swiss box-node graph studio for engineers. Build multi-port architectures,
-          animate live data flows, write step-by-step walkthroughs, and let AI agents
-          design directly on your canvas via <strong>MCP</strong>.
+          A Neo-Swiss box-node graph studio for engineers. Wire multi-port architectures,
+          simulate live data flows, step through system walkthroughs, and let AI agents
+          construct diagrams in real time over <strong>MCP</strong>.
         </p>
         <div class="hero-actions">
           <a href="./index.html" class="btn btn-primary">LAUNCH STUDIO →</a>
-          <a href="#mcp" class="btn btn-ghost">CONNECT MCP AGENT ↓</a>
+          <a href="#templates" class="btn btn-ghost">BROWSE 20 TEMPLATES</a>
+          <a href="#mcp" class="btn btn-ghost">MCP SETUP ↓</a>
         </div>
       </div>
 
-      <!-- INTERACTIVE MINI SCHEMATIC PREVIEW -->
+      <!-- INTERACTIVE LIVE SANDBOX PREVIEW -->
       <div class="cell hero-preview-cell">
         <div class="preview-head mono-label">
-          <span>FIG 01. LIVE SCHEMATIC</span>
+          <div class="preview-tabs" role="tablist" aria-label="Preview architectures">
+            <button class="ptab is-active" data-scene="rag" type="button">RAG</button>
+            <button class="ptab" data-scene="limiter" type="button">RATE LIMIT</button>
+            <button class="ptab" data-scene="tcp" type="button">TCP + TLS</button>
+          </div>
           <button class="mini-toggle" id="previewModeBtn" type="button">WIRE: CURVE</button>
         </div>
+
         <div class="preview-canvas">
-          <svg viewBox="0 0 360 240" class="preview-svg" aria-label="Interactive Nodebox schematic preview">
-            <defs>
-              <marker id="p-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)" />
-              </marker>
-            </defs>
-            <!-- Frame -->
-            <rect x="128" y="20" width="216" height="200" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" />
-            <text x="136" y="34" font-family="IBM Plex Mono, monospace" font-size="8" fill="var(--muted)">BACKEND TIER</text>
-
-            <!-- Wires -->
-            <path id="pw1" d="M 102 120 C 122 120, 128 80, 148 80" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#p-arrow)" class="flow-wire" />
-            <path id="pw2" d="M 102 120 C 122 120, 128 166, 148 166" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#p-arrow)" class="flow-wire" />
-            <path id="pw3" d="M 232 80 C 248 80, 248 120, 262 120" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#p-arrow)" class="flow-wire" />
-
-            <!-- Nodes -->
-            <g transform="translate(18, 92)">
-              <rect width="84" height="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" />
-              <line x1="0" y1="18" x2="84" y2="18" stroke="var(--line)" />
-              <text x="6" y="12" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--muted)">N-01 · IN</text>
-              <text x="8" y="36" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">Client</text>
-              <rect x="80" y="24" width="7" height="7" fill="var(--accent)" stroke="var(--ink)" stroke-width="1" />
-            </g>
-
-            <g transform="translate(148, 52)">
-              <rect width="84" height="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" />
-              <line x1="0" y1="18" x2="84" y2="18" stroke="var(--line)" />
-              <text x="6" y="12" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--muted)">N-02 · PROC</text>
-              <text x="8" y="36" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">API GW</text>
-            </g>
-
-            <g transform="translate(148, 138)">
-              <rect width="84" height="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" />
-              <line x1="0" y1="18" x2="84" y2="18" stroke="var(--line)" />
-              <text x="6" y="12" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--muted)">N-03 · MOD</text>
-              <text x="8" y="36" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">Redis</text>
-            </g>
-
-            <g transform="translate(262, 92)">
-              <rect width="78" height="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" />
-              <line x1="0" y1="18" x2="78" y2="18" stroke="var(--line)" />
-              <text x="6" y="12" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--muted)">N-04 · OUT</text>
-              <text x="8" y="36" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">Postgres</text>
-            </g>
-          </svg>
+          <svg viewBox="0 0 380 230" class="preview-svg" id="previewSvg" aria-label="Interactive architecture preview"></svg>
         </div>
-        <div class="preview-foot mono-label muted">
-          <span>MULTI-PORT · AUTO-LAYOUT · SVG</span>
-          <span>100% LOCAL</span>
+
+        <div class="preview-inspector mono-label" id="previewInspector">
+          <span class="accent-text" id="piNode">CLICK ANY NODE</span>
+          <span class="muted" id="piDetail">SELECT A BOX TO INSPECT ROLE &amp; PORTS</span>
         </div>
       </div>
     </section>
 
-    <!-- METRICS STRIP -->
-    <section class="grid-row stats-grid">
+    <!-- ANIMATED METRICS STRIP -->
+    <section class="grid-row stats-grid reveal">
       <div class="cell stat-cell">
-        <span class="mono-label muted">01 / PRESETS</span>
-        <div class="stat-value">20+</div>
-        <p class="stat-note">System Design, AI/RAG, &amp; CS Learning templates included.</p>
+        <span class="mono-label muted">01 / TEMPLATES</span>
+        <div class="stat-value" data-count="20" data-suffix="+">20+</div>
+        <p class="stat-note">System Design, AI/RAG, &amp; CS Learning blueprints.</p>
       </div>
       <div class="cell stat-cell">
         <span class="mono-label muted">02 / MULTI-PORT</span>
         <div class="stat-value">0–6 I/O</div>
-        <p class="stat-note">Configurable, custom-labeled input and output ports per box.</p>
+        <p class="stat-note">Custom-labeled input and output ports on every box.</p>
       </div>
       <div class="cell stat-cell">
-        <span class="mono-label muted">03 / AGENT BRIDGE</span>
-        <div class="stat-value">12 TOOLS</div>
-        <p class="stat-note">Native MCP stdio + live SSE browser sync on port 3131.</p>
+        <span class="mono-label muted">03 / MCP TOOLS</span>
+        <div class="stat-value" data-count="12" data-suffix=" TOOLS">12 TOOLS</div>
+        <p class="stat-note">Live agent control over stdio + Server-Sent Events.</p>
       </div>
       <div class="cell stat-cell accent-cell">
         <span class="mono-label">04 / FOOTPRINT</span>
         <div class="stat-value">0 DEPS</div>
-        <p class="stat-note">Pure HTML, CSS, JS, and built-in Node.js. Instant startup.</p>
+        <p class="stat-note">Pure HTML, CSS, JS, and built-in Node.js runtime.</p>
       </div>
     </section>
 
-    <!-- FEATURES BENTO -->
-    <section class="grid-row section-bar" id="features">
+    <!-- CAPABILITIES BENTO -->
+    <section class="grid-row section-bar reveal" id="features">
       <div class="cell">
         <span class="mono-label muted">01 / CAPABILITIES</span>
-        <h2 class="section-heading">ENGINEERED FOR CLARITY</h2>
+        <h2 class="section-heading">BUILT FOR SYSTEM THINKING</h2>
       </div>
     </section>
 
-    <section class="grid-row features-grid">
+    <section class="grid-row features-grid reveal">
       <div class="cell feat-cell">
-        <span class="mono-label muted">F-01</span>
+        <div class="feat-top mono-label muted"><span>F-01</span><span>+</span></div>
         <h3>Multi-Port Wiring</h3>
-        <p>Configure 0–6 inputs and outputs per node with custom port labels, wire labels, and Curve or 90° Step routing.</p>
+        <p>Configure 0–6 inputs &amp; outputs per node with custom port labels, wire labels, and Curve or 90° Step routing.</p>
       </div>
       <div class="cell feat-cell">
-        <span class="mono-label muted">F-02</span>
+        <div class="feat-top mono-label muted"><span>F-02</span><span>+</span></div>
         <h3>Live Flow Simulation</h3>
-        <p>Run topological wave animations from INPUT to OUTPUT nodes to visualize bottlenecks and execution order.</p>
+        <p>Trigger topological wave animations from INPUT to OUTPUT nodes to visualize execution order and bottlenecks.</p>
       </div>
       <div class="cell feat-cell">
-        <span class="mono-label muted">F-03</span>
+        <div class="feat-top mono-label muted"><span>F-03</span><span>+</span></div>
         <h3>System Walkthrough</h3>
-        <p>Write or let an AI agent populate step-by-step explanations that highlight linked nodes on the canvas.</p>
+        <p>Write or let an agent stream step-by-step explanations that highlight linked node IDs on the canvas.</p>
       </div>
       <div class="cell feat-cell">
-        <span class="mono-label muted">F-04</span>
+        <div class="feat-top mono-label muted"><span>F-04</span><span>+</span></div>
         <h3>Group Frames &amp; Snap</h3>
         <p>Organize tiers inside resizable dashed Swiss frames that move contained nodes together on a 28px grid.</p>
       </div>
       <div class="cell feat-cell">
-        <span class="mono-label muted">F-05</span>
+        <div class="feat-top mono-label muted"><span>F-05</span><span>+</span></div>
         <h3>Multi-Select &amp; Undo</h3>
-        <p>Shift+Click or marquee-select multiple boxes, duplicate with ⌘D, auto-layout, and undo with ⌘Z.</p>
+        <p>Shift+Click or marquee-select boxes, duplicate with ⌘D, auto-layout, zoom 50–160%, and undo with ⌘Z.</p>
       </div>
       <div class="cell feat-cell">
-        <span class="mono-label muted">F-06</span>
+        <div class="feat-top mono-label muted"><span>F-06</span><span>+</span></div>
         <h3>SVG &amp; JSON Export</h3>
-        <p>Export crisp vector `.svg` diagrams for docs and READMEs, or save/load portable `.json` workspaces.</p>
+        <p>Download crisp vector `.svg` diagrams for docs and READMEs, or import/export portable `.json` workspaces.</p>
       </div>
     </section>
 
-    <!-- TEMPLATES SHOWCASE -->
-    <section class="grid-row section-bar" id="templates">
-      <div class="cell">
-        <span class="mono-label muted">02 / BUILT-IN LIBRARY</span>
-        <h2 class="section-heading">SYSTEM DESIGN &amp; LEARNING TEMPLATES</h2>
+    <!-- INTERACTIVE TEMPLATE EXPLORER -->
+    <section class="grid-row section-bar reveal" id="templates">
+      <div class="cell tpl-header-cell">
+        <div>
+          <span class="mono-label muted">02 / INTERACTIVE LIBRARY</span>
+          <h2 class="section-heading">EXPLORE 20+ ARCHITECTURES</h2>
+        </div>
+        <div class="tpl-tabs" role="tablist" aria-label="Template categories">
+          <button class="filter-btn is-active" data-cat="sys" type="button">SYSTEM DESIGN [05]</button>
+          <button class="filter-btn" data-cat="ai" type="button">AI &amp; ML [05]</button>
+          <button class="filter-btn" data-cat="learn" type="button">CS LEARNING [06]</button>
+          <button class="filter-btn" data-cat="infra" type="button">BACKEND &amp; IOT [04]</button>
+        </div>
       </div>
     </section>
 
-    <section class="grid-row templates-grid">
-      <div class="cell tpl-cell">
-        <span class="mono-label accent-text">SYSTEM DESIGN</span>
-        <ul class="tpl-list mono-label">
-          <li>URL Shortener (CDN + KGS + Redis)</li>
-          <li>Distributed Rate Limiter (Lua)</li>
-          <li>Real-Time Chat (WebSockets + Pub/Sub)</li>
-          <li>L7 Load Balancer + Read Replicas</li>
-          <li>Notification Fanout (Kafka Workers)</li>
-        </ul>
-      </div>
-      <div class="cell tpl-cell">
-        <span class="mono-label accent-text">AI &amp; ML SYSTEMS</span>
-        <ul class="tpl-list mono-label">
-          <li>Hybrid RAG Pipeline (BM25 + RRF)</li>
-          <li>Multi-Agent Swarm Orchestrator</li>
-          <li>QLoRA NF4 Fine-Tune &amp; GGUF</li>
-          <li>Causal Transformer Block (RoPE + GQA)</li>
-          <li>Forward &amp; Backprop Training Pass</li>
-        </ul>
-      </div>
-      <div class="cell tpl-cell">
-        <span class="mono-label accent-text">CS FUNDAMENTALS</span>
-        <ul class="tpl-list mono-label">
-          <li>URL Entered → Browser Paint</li>
-          <li>TCP 3-Way + TLS 1.3 Handshake</li>
-          <li>B-Tree Index vs Seq Table Scan</li>
-          <li>OS Process States &amp; CFS Scheduler</li>
-          <li>Consistent Hashing Ring (vnodes)</li>
-        </ul>
+    <section class="grid-row tpl-explorer reveal">
+      <div class="cell tpl-cards-grid" id="tplCardsGrid">
+        <!-- Populated dynamically by script -->
       </div>
     </section>
 
-    <!-- MCP BRIDGE SECTION -->
-    <section class="grid-row mcp-grid" id="mcp">
+    <!-- MCP WORKFLOW & CONFIG -->
+    <section class="grid-row mcp-grid reveal" id="mcp">
       <div class="cell mcp-copy">
         <span class="mono-label muted">03 / MODEL CONTEXT PROTOCOL</span>
-        <h2 class="section-heading">LET YOUR AGENT BUILD LIVE.</h2>
+        <h2 class="section-heading">AGENT-DRIVEN LIVE CANVAS</h2>
         <p class="hero-desc">
-          Start <code>mcp-server.mjs</code> as a stdio MCP server in Antigravity, Claude,
-          or Cursor. Every <code>add_node</code>, <code>connect_nodes</code>, and
-          <code>set_walkthrough</code> call streams straight to your browser over SSE.
+          Register <code>mcp-server.mjs</code> in Antigravity, Claude, or Cursor. Ask your
+          agent to design any system and watch nodes, frames, wires, and the step-by-step
+          walkthrough stream live into your browser.
         </p>
+        <div class="mcp-steps mono-label">
+          <div class="mcp-step-row"><span class="accent-text">01</span><span>AGENT CALLS <code>add_node</code> / <code>connect_nodes</code></span></div>
+          <div class="mcp-step-row"><span class="accent-text">02</span><span>BRIDGE PUSHES SSE TO <code>127.0.0.1:3131</code></span></div>
+          <div class="mcp-step-row"><span class="accent-text">03</span><span>CANVAS &amp; WALKTHROUGH UPDATE LIVE</span></div>
+        </div>
         <div class="hero-actions">
           <button class="btn btn-primary" id="copyMcpBtn" type="button">COPY MCP CONFIG</button>
           <span class="mono-label copy-status" id="copyMcpStatus" aria-live="polite"></span>
@@ -253,7 +206,9 @@
   "mcpServers": {
     "nodebox": {
       "command": "/usr/bin/node",
-      "args": ["/home/kevin/box-node-app/mcp-server.mjs"]
+      "args": [
+        "/home/kevin/box-node-app/mcp-server.mjs"
+      ]
     }
   }
 }</code></pre>
@@ -267,13 +222,14 @@
         <span class="mono-label muted">NEO-SWISS BOX-NODE GRAPH STUDIO</span>
       </div>
       <div class="cell footer-right">
-        <a href="./index.html" class="btn btn-primary">OPEN STUDIO NOW →</a>
+        <a href="./index.html" class="btn btn-primary">LAUNCH STUDIO →</a>
       </div>
     </footer>
   </div>
 
   <script>
     (() => {
+      // THEME
       const root = document.documentElement;
       const themeToggle = document.getElementById("themeToggle");
       const themeLabel = document.getElementById("themeLabel");
@@ -287,27 +243,223 @@
         applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      // Interactive schematic wire mode toggle
+      // LIVE MCP BRIDGE HEALTH CHECK
+      const bridgeText = document.getElementById("bridgeText");
+      const bridgeBadge = document.getElementById("bridgeBadge");
+      fetch("/health")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && d.ok) {
+            bridgeText.textContent = "BRIDGE ONLINE";
+            bridgeBadge.classList.add("is-online");
+          }
+        })
+        .catch(() => {});
+
+      // INTERACTIVE HERO SCHEMATIC SCENES
+      const SCENES = {
+        rag: {
+          frame: { x: 128, y: 18, w: 232, h: 194, label: "RETRIEVAL TIER" },
+          nodes: [
+            { id: "N-01", tag: "IN", title: "Docs", x: 18, y: 88, w: 82, detail: "PDF / Markdown ingestion · OUT: TEXT" },
+            { id: "N-02", tag: "PROC", title: "Chunker", x: 144, y: 44, w: 86, detail: "512t sliding window + BM25 · IN: DOC · OUT: CHUNKS" },
+            { id: "N-03", tag: "MOD", title: "Qdrant", x: 144, y: 134, w: 86, detail: "Dense + sparse hybrid index · IN: VEC · OUT: TOP-K" },
+            { id: "N-04", tag: "OUT", title: "Answer", x: 266, y: 88, w: 80, detail: "Cited streaming LLM output · IN: CTX" }
+          ],
+          edges: [
+            { x1: 100, y1: 116, x2: 144, y2: 72 },
+            { x1: 100, y1: 116, x2: 144, y2: 162 },
+            { x1: 230, y1: 72, x2: 266, y2: 116 },
+            { x1: 230, y1: 162, x2: 266, y2: 116 }
+          ]
+        },
+        limiter: {
+          frame: { x: 132, y: 18, w: 228, h: 194, label: "GATEWAY GUARD" },
+          nodes: [
+            { id: "N-01", tag: "IN", title: "Clients", x: 18, y: 88, w: 82, detail: "IP / API Key requests · OUT: REQ" },
+            { id: "N-02", tag: "PROC", title: "Limiter", x: 144, y: 88, w: 86, detail: "Sliding window middleware · OUT: OK / 429" },
+            { id: "N-03", tag: "MOD", title: "Redis", x: 266, y: 40, w: 80, detail: "Atomic Lua INCR counter · IN: KEY" },
+            { id: "N-04", tag: "OUT", title: "API / 429", x: 266, y: 138, w: 80, detail: "Forward 200 OK or drop 429 · IN: ROUTE" }
+          ],
+          edges: [
+            { x1: 100, y1: 116, x2: 144, y2: 116 },
+            { x1: 230, y1: 116, x2: 266, y2: 68 },
+            { x1: 230, y1: 116, x2: 266, y2: 166 }
+          ]
+        },
+        tcp: {
+          frame: { x: 18, y: 22, w: 224, h: 186, label: "3-WAY HANDSHAKE" },
+          nodes: [
+            { id: "N-01", tag: "IN", title: "SYN", x: 28, y: 88, w: 74, detail: "Client initiates Seq = x · OUT: SYN" },
+            { id: "N-02", tag: "PROC", title: "SYN-ACK", x: 144, y: 44, w: 86, detail: "Server replies Seq = y, Ack = x+1" },
+            { id: "N-03", tag: "PROC", title: "ACK+TLS", x: 144, y: 134, w: 86, detail: "1-RTT ECDHE key exchange" },
+            { id: "N-04", tag: "OUT", title: "Stream", x: 266, y: 88, w: 80, detail: "Encrypted AEAD HTTP stream" }
+          ],
+          edges: [
+            { x1: 102, y1: 116, x2: 144, y2: 72 },
+            { x1: 144, y1: 72, x2: 144, y2: 134 },
+            { x1: 230, y1: 162, x2: 266, y2: 116 }
+          ]
+        }
+      };
+
+      const previewSvg = document.getElementById("previewSvg");
       const previewModeBtn = document.getElementById("previewModeBtn");
-      const pw1 = document.getElementById("pw1");
-      const pw2 = document.getElementById("pw2");
-      const pw3 = document.getElementById("pw3");
+      const piNode = document.getElementById("piNode");
+      const piDetail = document.getElementById("piDetail");
+      const ptabs = document.querySelectorAll(".ptab");
+      let activeScene = "rag";
       let isStep = false;
+      let activePreviewId = "N-01";
+
+      function wireD(e) {
+        if (isStep) {
+          const mx = (e.x1 + e.x2) / 2;
+          return `M ${e.x1} ${e.y1} L ${mx} ${e.y1} L ${mx} ${e.y2} L ${e.x2} ${e.y2}`;
+        }
+        const dx = Math.max(20, Math.abs(e.x2 - e.x1) * 0.5);
+        return `M ${e.x1} ${e.y1} C ${e.x1 + dx} ${e.y1}, ${e.x2 - dx} ${e.y2}, ${e.x2} ${e.y2}`;
+      }
+
+      function renderPreview() {
+        const s = SCENES[activeScene];
+        const f = s.frame;
+        const wires = s.edges
+          .map((e) => `<path d="${wireD(e)}" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#p-arrow)" class="flow-wire" />`)
+          .join("");
+        const nodes = s.nodes
+          .map((n) => {
+            const sel = n.id === activePreviewId;
+            return `
+              <g class="pnode${sel ? " is-sel" : ""}" data-pid="${n.id}" transform="translate(${n.x}, ${n.y})" style="cursor:pointer">
+                <rect width="${n.w}" height="56" fill="var(--surface)" stroke="${sel ? "var(--accent)" : "var(--ink)"}" stroke-width="${sel ? "1.8" : "1.2"}" />
+                <line x1="0" y1="18" x2="${n.w}" y2="18" stroke="var(--line)" />
+                <text x="6" y="12" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--muted)">${n.id} · ${n.tag}</text>
+                <text x="8" y="38" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600" fill="var(--ink)">${n.title}</text>
+              </g>`;
+          })
+          .join("");
+
+        previewSvg.innerHTML = `
+          <defs>
+            <marker id="p-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)" />
+            </marker>
+          </defs>
+          <rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" />
+          <text x="${f.x + 8}" y="${f.y + 13}" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="var(--muted)">${f.label}</text>
+          ${wires}
+          ${nodes}
+        `;
+
+        const active = s.nodes.find((n) => n.id === activePreviewId) || s.nodes[0];
+        if (active) {
+          piNode.textContent = `${active.id} · ${active.title.toUpperCase()}`;
+          piDetail.textContent = active.detail;
+        }
+
+        previewSvg.querySelectorAll(".pnode").forEach((g) => {
+          g.addEventListener("click", () => {
+            activePreviewId = g.dataset.pid;
+            renderPreview();
+          });
+        });
+      }
+
+      ptabs.forEach((t) => {
+        t.addEventListener("click", () => {
+          ptabs.forEach((b) => b.classList.remove("is-active"));
+          t.classList.add("is-active");
+          activeScene = t.dataset.scene;
+          activePreviewId = "N-01";
+          renderPreview();
+        });
+      });
+
       previewModeBtn.addEventListener("click", () => {
         isStep = !isStep;
         previewModeBtn.textContent = isStep ? "WIRE: STEP" : "WIRE: CURVE";
-        if (isStep) {
-          pw1.setAttribute("d", "M 102 120 L 125 120 L 125 80 L 148 80");
-          pw2.setAttribute("d", "M 102 120 L 125 120 L 125 166 L 148 166");
-          pw3.setAttribute("d", "M 232 80 L 247 80 L 247 120 L 262 120");
-        } else {
-          pw1.setAttribute("d", "M 102 120 C 122 120, 128 80, 148 80");
-          pw2.setAttribute("d", "M 102 120 C 122 120, 128 166, 148 166");
-          pw3.setAttribute("d", "M 232 80 C 248 80, 248 120, 262 120");
-        }
+        renderPreview();
       });
+      renderPreview();
 
-      // Copy MCP config
+      // INTERACTIVE TEMPLATE EXPLORER
+      const TEMPLATE_CATS = {
+        sys: [
+          { name: "URL Shortener", chain: "Client → CDN → API → Redis / KGS → Sharded DB", desc: "Base62 encoding, 80/20 LRU cache, and consistent hashing." },
+          { name: "Distributed Rate Limiter", chain: "Clients → Gateway → Redis Lua → API / 429", desc: "Atomic sliding-window counters with Retry-After rejection." },
+          { name: "Real-Time Chat", chain: "Sender → WS Gateway → Redis Pub/Sub + Cassandra → Recipient", desc: "Stateful WebSocket pools with async message persistence." },
+          { name: "L7 LB + DB Replicas", chain: "DNS → L7 LB → App A/B → Primary DB → Read Replica", desc: "Stateless app tier with WAL-streamed read scaling." },
+          { name: "Notification Fanout", chain: "Services → Notify API → Kafka → Email / Push / SMS", desc: "Priority-partitioned topic fanout across delivery workers." }
+        ],
+        ai: [
+          { name: "Hybrid RAG Pipeline", chain: "Docs → Hybrid Chunker → Vector Store → Cited Answer", desc: "512-token chunks + BM25 + Reciprocal Rank Fusion." },
+          { name: "Multi-Agent Swarm", chain: "Prompt → Orchestrator → Researcher + Coder → Reviewer", desc: "Parallel worker delegation with structured verification." },
+          { name: "QLoRA Fine-Tune", chain: "JSONL → Tokenizer → NF4 QLoRA → GGUF + Evaluator", desc: "4-bit quantization for consumer GPU fine-tuning & Ollama." },
+          { name: "Transformer Block", chain: "Embeds → RMSNorm → RoPE + GQA → SwiGLU → Logits", desc: "Modern causal decoder architecture with grouped-query attention." },
+          { name: "Forward + Backprop", chain: "Tensor X → Linear → ReLU + Loss → ∂L/∂W → AdamW", desc: "Visualizes forward activations and chain-rule gradient flow." }
+        ],
+        learn: [
+          { name: "URL to Browser Paint", chain: "URL → DNS → TCP + TLS → HTTP GET → Layout & Paint", desc: "Full lifecycle from address bar to GPU-painted pixels." },
+          { name: "TCP + TLS Handshake", chain: "SYN → SYN-ACK → ACK → TLS 1.3 Key → AEAD Stream", desc: "3-way handshake and 1-RTT ECDHE key exchange." },
+          { name: "B-Tree vs Seq Scan", chain: "SQL → Planner → B-Tree O(log N) / Scan O(N) → Heap", desc: "Cost-based query planning and disk page traversal." },
+          { name: "OS Process Scheduler", chain: "New → Ready Queue → CPU Running ↔ Wait → Exit", desc: "Context switches, syscalls, and hardware interrupts." },
+          { name: "Consistent Hashing", chain: "Key Hash → Virtual Ring 0..2³² → Shard A / B / C", desc: "Virtual nodes minimizing key movement on scale-out." },
+          { name: "OAuth2 Zero-Trust", chain: "Browser → Edge WAF → Auth Server → API + Audit", desc: "PKCE login flow with EdDSA stateless JWT verification." }
+        ],
+        infra: [
+          { name: "Rust Queue API", chain: "API Gateway → Redis Queue + Limiter → Rust Worker → PG", desc: "High-concurrency Axum + Tokio async worker architecture." },
+          { name: "Event Stream / CQRS", chain: "Client → Producer → Kafka Broker → Analytics + Notifier", desc: "Decoupled command/query event log with Avro schemas." },
+          { name: "CI/CD Deploy", chain: "Git Push → Cargo Test + Docker Build → Registry → K8s", desc: "Automated test, OCI signing, and zero-downtime rollout." },
+          { name: "Edge IoT Telemetry", chain: "Sensors → MQTT → Kalman Filter → TimescaleDB + Alerts", desc: "QoS-1 ingestion with anomaly detection and hypertables." }
+        ]
+      };
+
+      const tplCardsGrid = document.getElementById("tplCardsGrid");
+      const tplTabs = document.querySelectorAll(".tpl-tabs .filter-btn");
+
+      function renderTemplates(cat) {
+        const list = TEMPLATE_CATS[cat] || [];
+        tplCardsGrid.innerHTML = list
+          .map(
+            (t, i) => `
+            <div class="tpl-card">
+              <div class="tpl-card-top mono-label muted">
+                <span>T-${String(i + 1).padStart(2, "0")}</span>
+                <a href="./index.html" class="accent-text">OPEN ↗</a>
+              </div>
+              <h4>${t.name}</h4>
+              <p class="tpl-chain mono-label">${t.chain}</p>
+              <p class="tpl-desc">${t.desc}</p>
+            </div>`
+          )
+          .join("");
+      }
+
+      tplTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tplTabs.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          renderTemplates(btn.dataset.cat);
+        });
+      });
+      renderTemplates("sys");
+
+      // SCROLL REVEAL
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // COPY MCP CONFIG
       const copyBtn = document.getElementById("copyMcpBtn");
       const copyStatus = document.getElementById("copyMcpStatus");
       const snippet = JSON.stringify(
