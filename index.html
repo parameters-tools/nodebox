@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NODEBOX // 02 — Multi-Port Box-Node Graph Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP TOOLBAR -->
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="geo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <rect x="2" y="2" width="8" height="8" fill="currentColor" />
+            <rect x="14" y="14" width="8" height="8" fill="var(--accent)" />
+            <line x1="10" y1="6" x2="18" y2="14" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <span class="brand-name">NODEBOX // 02</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="tool-btn is-primary" id="addNodeBtn" type="button">+ ADD NODE</button>
+        <button class="tool-btn" id="addFrameBtn" type="button">+ FRAME</button>
+        <button class="tool-btn" id="connectModeBtn" type="button" aria-pressed="false">
+          CONNECT: OFF
+        </button>
+        <button class="tool-btn is-active" id="snapBtn" type="button" aria-pressed="true">
+          SNAP: ON
+        </button>
+        <button class="tool-btn" id="wireStyleBtn" type="button">WIRE: CURVE</button>
+        <button class="tool-btn" id="autoLayoutBtn" type="button">AUTO LAYOUT</button>
+        <button class="tool-btn" id="runFlowBtn" type="button">▶ RUN FLOW</button>
+        <select class="tool-select" id="templateSelect" aria-label="Load template">
+          <option value="">TEMPLATES...</option>
+          <option value="rag">HYBRID RAG</option>
+          <option value="agent">MULTI-AGENT SWARM</option>
+          <option value="mlops">QLORA FINE-TUNE</option>
+          <option value="transformer">TRANSFORMER BLOCK</option>
+          <option value="microservice">RUST QUEUE API</option>
+          <option value="event">EVENT STREAM / CQRS</option>
+          <option value="auth">OAUTH2 ZERO-TRUST</option>
+          <option value="cicd">CI/CD DEPLOY</option>
+          <option value="iot">EDGE IOT TELEMETRY</option>
+          <option value="urlshortener">SYS: URL SHORTENER</option>
+          <option value="ratelimiter">SYS: RATE LIMITER</option>
+          <option value="chat">SYS: REAL-TIME CHAT</option>
+          <option value="loadbalancer">SYS: LB + DB REPLICAS</option>
+          <option value="notification">SYS: NOTIFICATION FANOUT</option>
+          <option value="http">LEARN: URL TO BROWSER PAINT</option>
+          <option value="tcp">LEARN: TCP + TLS HANDSHAKE</option>
+          <option value="dbindex">LEARN: B-TREE VS SEQ SCAN</option>
+          <option value="osproc">LEARN: OS PROCESS SCHEDULER</option>
+          <option value="backprop">LEARN: FORWARD + BACKPROP</option>
+          <option value="consistenthash">LEARN: CONSISTENT HASHING</option>
+        </select>
+        <button class="tool-btn" id="undoBtn" type="button" title="Ctrl+Z / Cmd+Z">UNDO</button>
+        <button class="tool-btn" id="exportSvgBtn" type="button">SVG</button>
+        <button class="tool-btn" id="exportBtn" type="button">JSON</button>
+        <button class="tool-btn" id="importBtn" type="button">IMPORT</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+        <button class="tool-btn" id="walkthroughBtn" type="button" aria-expanded="false">
+          WALKTHROUGH
+        </button>
+        <button class="tool-btn" id="clearBtn" type="button">CLEAR</button>
+      </div>
+
+      <div class="toolbar-meta">
+        <div class="zoom-group" role="group" aria-label="Canvas zoom">
+          <button class="tool-btn" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+          <button class="tool-btn" id="zoomResetBtn" type="button">100%</button>
+          <button class="tool-btn" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+        </div>
+        <span class="mono-label muted" id="mcpStatus">MCP: LOCAL</span>
+        <span class="mono-label muted" id="statsLabel">04 NODES · 03 LINKS</span>
+        <button class="tool-btn" id="themeToggle" type="button">DARK</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE: CANVAS + INSPECTOR -->
+    <div class="workspace">
+      <main class="canvas-wrap" id="canvasWrap">
+        <div class="canvas-hint mono-label muted">
+          DRAG HEADER TO MOVE · SHIFT+CLICK OR MARQUEE TO MULTI-SELECT · DRAG ● → ● TO CONNECT · CLICK WIRE TO LABEL/DELETE
+        </div>
+
+        <!-- AGENT / SYSTEM WALKTHROUGH WINDOW -->
+        <section class="walkthrough-panel" id="walkthroughPanel" hidden aria-label="System Walkthrough">
+          <div class="walkthrough-head">
+            <div class="walkthrough-title-group">
+              <span class="mono-label" id="walkthroughHeading">SYSTEM WALKTHROUGH</span>
+              <span class="mono-label muted" id="walkthroughCount">00 STEPS</span>
+            </div>
+            <div class="walkthrough-controls">
+              <button class="step-btn" id="wtPrevBtn" type="button" title="Previous step">◀</button>
+              <button class="step-btn" id="wtNextBtn" type="button" title="Next step">▶</button>
+              <button class="step-btn" id="wtAddBtn" type="button" title="Add manual step">+</button>
+              <button class="step-btn" id="wtCloseBtn" type="button" aria-label="Close walkthrough">×</button>
+            </div>
+          </div>
+          <div class="walkthrough-body" id="walkthroughBody">
+            <p class="mono-label muted">
+              NO STEPS YET. ASK THE AGENT TO WRITE A STEP-BY-STEP WALKTHROUGH OR CLICK + TO ADD ONE.
+            </p>
+          </div>
+        </section>
+
+        <div class="canvas-stage" id="canvasStage">
+          <!-- GROUP FRAMES LAYER -->
+          <div class="frames-layer" id="framesLayer"></div>
+
+          <!-- MARQUEE SELECTION BOX -->
+          <div class="marquee-box" id="marqueeBox" hidden></div>
+
+          <!-- SVG CONNECTIONS LAYER -->
+          <svg class="edges-layer" id="edgesLayer" aria-hidden="true">
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)" />
+              </marker>
+            </defs>
+            <path id="draftEdge" class="edge-draft" d="" hidden />
+          </svg>
+
+          <!-- EDGE LABELS LAYER -->
+          <div class="edge-labels-layer" id="edgeLabelsLayer"></div>
+
+          <!-- HTML BOX NODES LAYER -->
+          <div class="nodes-layer" id="nodesLayer"></div>
+        </div>
+      </main>
+
+      <!-- RIGHT INSPECTOR PANEL -->
+      <aside class="inspector" aria-label="Node & Edge Inspector">
+        <div class="inspector-head mono-label">
+          <span>INSPECTOR</span>
+          <span class="muted" id="selectedIdLabel">NONE</span>
+        </div>
+
+        <div class="inspector-body" id="inspectorEmpty">
+          <p class="mono-label muted">
+            SELECT A BOX NODE OR WIRE TO EDIT PROPERTIES, PORTS, OR LABELS.
+          </p>
+        </div>
+
+        <!-- MULTI-SELECT INSPECTOR -->
+        <div class="inspector-body" id="inspectorMulti" hidden>
+          <p class="mono-label" id="multiCountLabel">2 NODES SELECTED</p>
+          <p class="mono-label muted">DRAG ANY SELECTED NODE TO MOVE GROUP.</p>
+          <button class="tool-btn is-danger full" id="deleteMultiBtn" type="button">
+            DELETE SELECTED [DEL]
+          </button>
+        </div>
+
+        <!-- EDGE INSPECTOR -->
+        <div class="inspector-body" id="inspectorEdge" hidden>
+          <p class="mono-label muted" id="edgeRouteLabel">N-01 → N-02</p>
+          <label class="field">
+            <span class="mono-label muted">WIRE LABEL</span>
+            <input type="text" id="edgeLabelInput" maxlength="20" placeholder="E.G. JSON, ASYNC" />
+          </label>
+          <button class="tool-btn is-danger full" id="deleteEdgeBtn" type="button">
+            DELETE CONNECTION [DEL]
+          </button>
+        </div>
+
+        <!-- FRAME INSPECTOR -->
+        <div class="inspector-body" id="inspectorFrame" hidden>
+          <label class="field">
+            <span class="mono-label muted">FRAME LABEL</span>
+            <input type="text" id="frameTitleInput" maxlength="40" />
+          </label>
+          <p class="mono-label muted">
+            DRAG FRAME HEADER TO MOVE ALL NODES INSIDE. DRAG CORNER ◢ TO RESIZE.
+          </p>
+          <button class="tool-btn is-danger full" id="deleteFrameBtn" type="button">
+            DELETE FRAME [DEL]
+          </button>
+        </div>
+
+        <!-- NODE INSPECTOR -->
+        <div class="inspector-body" id="inspectorForm" hidden>
+          <label class="field">
+            <span class="mono-label muted">TITLE</span>
+            <input type="text" id="propTitle" maxlength="40" />
+          </label>
+
+          <label class="field">
+            <span class="mono-label muted">NODE TYPE</span>
+            <select id="propType">
+              <option value="INPUT">INPUT</option>
+              <option value="PROCESS">PROCESS</option>
+              <option value="MODEL">MODEL</option>
+              <option value="OUTPUT">OUTPUT</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="mono-label muted">NOTES</span>
+            <textarea id="propNote" rows="2" maxlength="160"></textarea>
+          </label>
+
+          <!-- PORT COUNTS -->
+          <div class="ports-config">
+            <div class="port-stepper">
+              <span class="mono-label muted">INPUTS</span>
+              <div class="stepper-btns">
+                <button class="step-btn" id="inDecBtn" type="button">−</button>
+                <span class="mono-label" id="inCountLabel">1</span>
+                <button class="step-btn" id="inIncBtn" type="button">+</button>
+              </div>
+            </div>
+            <div class="port-stepper">
+              <span class="mono-label muted">OUTPUTS</span>
+              <div class="stepper-btns">
+                <button class="step-btn" id="outDecBtn" type="button">−</button>
+                <span class="mono-label" id="outCountLabel">1</span>
+                <button class="step-btn" id="outIncBtn" type="button">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDITABLE PORT LABELS -->
+          <div class="port-labels-box" id="portLabelsBox"></div>
+
+          <div class="connections-box">
+            <span class="mono-label muted">CONNECTIONS</span>
+            <div class="conn-list" id="connList"></div>
+          </div>
+
+          <div class="coords-row mono-label muted">
+            <span id="propX">X: 0</span>
+            <span id="propY">Y: 0</span>
+          </div>
+
+          <div class="inspector-actions">
+            <button class="tool-btn full" id="duplicateNodeBtn" type="button">DUPLICATE [⌘D]</button>
+            <button class="tool-btn is-danger full" id="deleteNodeBtn" type="button">DELETE [DEL]</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
